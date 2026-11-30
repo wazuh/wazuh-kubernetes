@@ -52,3 +52,6 @@ To deploy Wazuh on Kubernetes locally, the cluster should have at least the foll
 
 - 2 CPU units
 - 4.5 Gi of memory
+- 3 Gi of storage (1 Gi for the Indexer, 1 Gi for the dashboard and 500 Mi for each manager)
+
+The Indexer volume holds the CTI content that it downloads after the first start (rules, decoders, IoCs and vulnerabilities) and the events, so it is the one that grows.

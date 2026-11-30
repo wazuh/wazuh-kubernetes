@@ -12,6 +12,20 @@ metadata:
   namespace: wazuh
 spec:
   replicas: 1
+  # The Indexer volume holds its indices: the CTI content (rules, decoders, IoCs and vulnerabilities)
+  # and the events. The Indexer used 565 MiB 15 minutes after the deployment, so 500Mi is not enough
+  # on storage classes that enforce the claim size.
+  volumeClaimTemplates:
+    - metadata:
+        name: wazuh-indexer
+        namespace: indexer-cluster
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: wazuh-storage
+        resources:
+          requests:
+            storage: 1Gi
   template:
     spec:
       containers:

@@ -72,7 +72,7 @@ After editing, apply the changes with `kubectl apply -k envs/<environment>/`.
 ### Storage volume sizing
 
 - Monitor index data growth and provision sufficient storage.
-- Default PVC size: 500 Mi (development only)
+- Default PVC size of the Indexer: 1 Gi in `envs/local-env` (development only) and 10 Gi in `envs/eks`. The base StatefulSet requests 500 Mi, which a custom overlay inherits.
 - Monitor disk usage and expand PVCs before reaching 80% capacity
 - Adjust storage size in the environment overlays (`indexer-resources.yaml`) and apply changes with `kubectl apply -k envs/<environment>/`.
 

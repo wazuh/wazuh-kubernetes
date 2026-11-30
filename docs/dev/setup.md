@@ -40,7 +40,7 @@ To deploy Wazuh on Kubernetes locally, the cluster should have at least the foll
 
 - 2 CPU units
 - 4.5 Gi of memory
-- 2.5 Gi of storage
+- 3 Gi of storage
 
 ## Set up the editor/debugger
 

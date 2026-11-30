@@ -26,6 +26,7 @@
 
 | Issue | Comment |
 | - | - |
+| [#1794](https://github.com/wazuh/wazuh-kubernetes/issues/1794) | Raise the Indexer volume of `envs/local-env` from 500Mi to 1Gi and update the documentation: the Indexer uses more than 500Mi once the CTI content is loaded (565 MiB in the UX report), so the claim does not fit on storage classes that enforce its size. |
 | [#1779](https://github.com/wazuh/wazuh-kubernetes/issues/1779) | Move the migration from 4.x out of `upgrade.md` to its own page, `migration.md`, so the upgrade page covers only upgrades between 5.x releases |
 | [#1774](https://github.com/wazuh/wazuh-kubernetes/pull/1774) | Describe the 5.0.0 product in the docs without the pre-release chronology, remove the RC 1 cluster key migration from `credentials-conf.sh` and `check-default-credentials.sh`, fix the agent backup link and pin the links to other Wazuh repositories to `v5.0.0` |
 | [#1773](https://github.com/wazuh/wazuh-kubernetes/issues/1773) | Stop deploying the manager's indexer client certificate: remove `manager.pem` and `manager-key.pem` from the `manager-certs` secret and the `indexer-connector` files from both manager StatefulSets, and update the docs |

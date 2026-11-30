@@ -519,7 +519,7 @@ To deploy the `local-env` variant the Kubernetes cluster should have at least th
 
 - 2 CPU units
 - 4.5 Gi of memory
-- 2.5 Gi of storage
+- 3 Gi of storage
 
 ### Deployment
 
@@ -914,7 +914,7 @@ To validate the deployment and its created resources check the following section
 ## Verifying the deployment
 
 The outputs below are for `envs/eks`. With `envs/local-env` there is one indexer and one worker, the
-claims are 500Mi (1Gi for the dashboard), and the three `allow-ingress-to-*` policies are not created.
+claims are 1Gi for the indexer, 500Mi for each manager and 1Gi for the dashboard, and the three `allow-ingress-to-*` policies are not created.
 
 ### Namespace
 
