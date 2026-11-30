@@ -752,6 +752,50 @@ jobs:
       # -----------------------------------------------------------------------
       # Run integration tests
       # -----------------------------------------------------------------------
+      - name: TEMP measure volumes over time (issue 1794)
+        if: matrix.deployment_type == 'local'
+        timeout-minutes: 40
+        run: |
+          IDX=wazuh-indexer-0
+          MGR=wazuh-manager-master-0
+          idx() {
+            printf 'user = "admin:%s"\n' "${WAZUH_SERVICE_PASSWORD}" | \
+              kubectl exec -i -n wazuh "${IDX}" -c wazuh-indexer -- \
+              curl -s -k -K - "https://127.0.0.1:9200/$1"
+          }
+          kb() {
+            V=$(kubectl exec -n wazuh "$1" -c "$2" -- du -sk "$3" 2>/dev/null | awk '{print $1}' || true)
+            echo "${V:-NA}"
+          }
+          sample() {
+            CTI_KB=$(idx "_cat/indices/wazuh-threatintel-*?h=store.size&bytes=kb" | awk '{s += $1} END {print s + 0}' || true)
+            CTI_DOCS=$(idx "_cat/indices/wazuh-threatintel-*?h=docs.count" | awk '{s += $1} END {print s + 0}' || true)
+            echo "t=${1}s indexer_kb=$(kb "${IDX}" wazuh-indexer /var/lib/wazuh-indexer) cti_store_kb=${CTI_KB} cti_docs=${CTI_DOCS} mgr_queue_kb=$(kb "${MGR}" wazuh-manager /var/wazuh-manager/queue) mgr_vd_kb=$(kb "${MGR}" wazuh-manager /var/wazuh-manager/queue/vd) mgr_data_kb=$(kb "${MGR}" wazuh-manager /var/wazuh-manager/data) mgr_logs_kb=$(kb "${MGR}" wazuh-manager /var/wazuh-manager/logs)"
+          }
+          final() {
+            echo "-- all indices by size"
+            idx "_cat/indices?v&h=index,docs.count,store.size&s=store.size:desc" | head -n 16 || true
+            echo "-- manager queue breakdown (master)"
+            kubectl exec -n wazuh "${MGR}" -c wazuh-manager -- du -h --max-depth=2 /var/wazuh-manager/queue || true
+            echo "-- CTI related lines of the indexer log"
+            kubectl logs -n wazuh "${IDX}" -c wazuh-indexer 2>/dev/null | grep -i -E 'cti|consumer|snapshot|download' | tail -n 20 | cut -c1-220 || true
+            echo "-- pvc, storage class and what the pod sees"
+            kubectl get pvc -n wazuh || true
+            kubectl get sc wazuh-storage -o jsonpath='{.provisioner}{"\n"}' || true
+            kubectl exec -n wazuh "${IDX}" -c wazuh-indexer -- df -h /var/lib/wazuh-indexer || true
+          }
+          START=$(date +%s)
+          {
+            echo "## Volume measurements over time (issue 1794)"
+            echo '```'
+            echo "started at $(date -u +%H:%M:%S) UTC; pvc created at $(kubectl get pvc wazuh-indexer-wazuh-indexer-0 -n wazuh -o jsonpath='{.metadata.creationTimestamp}' || true)"
+            for n in $(seq 0 15); do
+              sample $(( $(date +%s) - START ))
+              if [ "${n}" -lt 15 ]; then sleep 60; fi
+            done
+            final
+            echo '```'
+          } | tee -a "${GITHUB_STEP_SUMMARY}"
       - name: Run tests
         id: run_tests
         run: |
