@@ -29,7 +29,7 @@ spec:
       spec:
         accessModes:
           - ReadWriteOnce
-        storageClassName: wazuh-storage
+        storageClassName: wazuh-volumes
         resources:
           requests:
-            storage: 10Gi
+            storage: 50Gi

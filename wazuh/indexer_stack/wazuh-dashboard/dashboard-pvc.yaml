@@ -15,7 +15,7 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
-  storageClassName: wazuh-storage
+  storageClassName: wazuh-volumes
   resources:
     requests:
       storage: 1Gi

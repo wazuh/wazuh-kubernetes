@@ -26,6 +26,7 @@
 
 | Issue | Comment |
 | - | - |
+| [#1796](https://github.com/wazuh/wazuh-kubernetes/issues/1796) | Rename the StorageClass to `wazuh-volumes`, switch the EKS class to the EBS CSI driver with `gp3` volumes and volume expansion, and resize the claims to 50Gi for the indexer and 20Gi for the managers on EKS and 5Gi in the base manifests. Document the expansion procedure and the StorageClass handling during the migration from 4.x. |
 | [#1779](https://github.com/wazuh/wazuh-kubernetes/issues/1779) | Move the migration from 4.x out of `upgrade.md` to its own page, `migration.md`, so the upgrade page covers only upgrades between 5.x releases |
 | [#1774](https://github.com/wazuh/wazuh-kubernetes/pull/1774) | Describe the 5.0.0 product in the docs without the pre-release chronology, remove the RC 1 cluster key migration from `credentials-conf.sh` and `check-default-credentials.sh`, fix the agent backup link and pin the links to other Wazuh repositories to `v5.0.0` |
 | [#1773](https://github.com/wazuh/wazuh-kubernetes/issues/1773) | Stop deploying the manager's indexer client certificate: remove `manager.pem` and `manager-key.pem` from the `manager-certs` secret and the `indexer-connector` files from both manager StatefulSets, and update the docs |
