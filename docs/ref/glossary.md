@@ -56,7 +56,7 @@ A Kubernetes workload controller for stateful applications that require stable p
 
 ## StorageClass
 
-A Kubernetes resource that defines classes of storage with specific provisioner and parameters. In this repository, `wazuh-storage` is customized by environment overlays to match local or cloud storage backends.
+A Kubernetes resource that defines classes of storage with specific provisioner and parameters. In this repository, `wazuh-volumes` is customized by environment overlays to match local or cloud storage backends.
 
 ## Traefik CRD
 

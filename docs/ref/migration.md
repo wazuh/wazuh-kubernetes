@@ -71,6 +71,8 @@ The 5.0 manager image has no `python3` on its `PATH` and no `tar`: the steps run
      ```
    - Run the credentials check with `--namespace wazuh-5`.
 
+   5.0 provisions its claims through its own StorageClass, `wazuh-volumes`, with `gp3` volumes on EKS. The 4.x `wazuh-storage` StorageClass stays as it is and keeps serving the 4.x claims.
+
    Do not change the address the 4.x agents use yet: until step 5 they keep trying the 4.x load balancers, which have no endpoints, so no agent reaches the 5.0 manager before its registry is restored.
 
 4. **Import the identity** into the 5.0 master, through its API on loopback. The master pod has the `wazuh` password in `/run/secrets/wazuh-credentials`:
@@ -238,7 +240,7 @@ The 5.0 indexer does not read the 4.x indices. Neither indexer image has the `re
    ```bash
    kubectl delete -k envs/eks/
    ```
-   This removes the namespace and its load balancers. The 4.x volumes stay as `Released`, still naming their old claims, and nothing binds them again.
+   This removes the namespace, its load balancers and the `wazuh-storage` StorageClass. The 4.x volumes stay as `Released`, still naming their old claims and their `wazuh-storage` class, and nothing binds them again. 5.0 provisions its own volumes through `wazuh-volumes`.
 
 3. **Deploy 5.0** following [Installation](getting-started/installation.md) as written, in `wazuh`. 5.0 creates new volumes. Then run steps 4 to 6 above with `-n wazuh` in place of `-n wazuh-5`.
 
@@ -282,7 +284,13 @@ The 5.0 indexer does not read the 4.x indices. Neither indexer image has the `re
    kubectl delete -k envs/wazuh-4x-indexer/
    ```
 
-The 4.x volumes are the only copy of the 4.x deployment. With `Retain`, deleting their claims or the cluster does not delete them: delete the `PersistentVolume` objects and the volumes at the cloud provider once the migration is complete.
+The 4.x volumes are the only copy of the 4.x deployment. With `Retain`, deleting their claims or the cluster does not delete them: delete the `PersistentVolume` objects and the volumes at the cloud provider once the migration is complete. The 4.x volumes are the ones of the `wazuh-storage` class:
+
+```bash
+kubectl get pv -o custom-columns=PV:.metadata.name,CLASS:.spec.storageClassName,CLAIM:.spec.claimRef.name,STATUS:.status.phase,EBS:.spec.awsElasticBlockStore.volumeID,CSI:.spec.csi.volumeHandle | grep -E '^PV|wazuh-storage'
+```
+
+On EKS, delete the 4.x `wazuh-storage` StorageClass as well if the side-by-side deployment left it: `kubectl delete storageclass wazuh-storage`. It does not affect the 5.0 volumes.
 
 ## Configuration and content
 

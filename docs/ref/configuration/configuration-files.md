@@ -2,11 +2,13 @@
 
 ## Storage configuration
 
-Persistent volumes are provisioned through the `wazuh-storage` `StorageClass`
+Persistent volumes are provisioned through the `wazuh-volumes` `StorageClass`
 
-- **Base definition**: The base StorageClass is defined in `wazuh/base/storage-class.yaml`
-- **EKS overlay**: `envs/eks/storage-class.yaml` configures `wazuh-storage` to use AWS EBS with encrypted volumes and a `Retain` reclaim policy
-- **Local overlay**: `envs/local-env/storage-class.yaml` configures `wazuh-storage` for local provisioners such as `microk8s.io/hostpath` or `k8s.io/minikube-hostpath`
+- **Base definition**: The base StorageClass is defined in `wazuh/base/storage-class.yaml`, without a provisioner. Apply it through an overlay
+- **EKS overlay**: `envs/eks/storage-class.yaml` configures `wazuh-volumes` to use the EBS CSI driver with encrypted `gp3` volumes, a `Retain` reclaim policy and volume expansion enabled
+- **Local overlay**: `envs/local-env/storage-class.yaml` configures `wazuh-volumes` for local provisioners such as `microk8s.io/hostpath` or `k8s.io/minikube-hostpath`
+
+The `provisioner`, `parameters` and `reclaimPolicy` of an existing StorageClass cannot be changed: `kubectl apply` rejects the update. To change them, delete the StorageClass and apply the overlay again. The volumes already provisioned keep working.
 
 Before deployment:
 

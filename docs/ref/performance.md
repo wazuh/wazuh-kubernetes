@@ -71,10 +71,30 @@ After editing, apply the changes with `kubectl apply -k envs/<environment>/`.
 
 ### Storage volume sizing
 
-- Monitor index data growth and provision sufficient storage.
-- Default PVC size: 500 Mi (development only)
-- Monitor disk usage and expand PVCs before reaching 80% capacity
-- Adjust storage size in the environment overlays (`indexer-resources.yaml`) and apply changes with `kubectl apply -k envs/<environment>/`.
+- Default PVC size: 50 Gi per node on EKS, 5 Gi locally. See [Persistent volume sizes](getting-started/requirements.md#persistent-volume-sizes).
+- The indexer stops allocating shards on a node at 85% disk usage (`cluster.routing.allocation.disk.watermark.low`) and makes its indices read-only at 95% (`flood_stage`). Expand the volumes before reaching 80%:
+  ```bash
+  kubectl -n wazuh exec wazuh-indexer-0 -c wazuh-indexer -- sh -c 'cd /usr/share/wazuh-indexer/config/certs; \
+    curl -s --cacert root-ca.pem --cert admin.pem --key admin-key.pem "https://localhost:9200/_cat/allocation?v"'
+  ```
+
+#### Expanding the volumes
+
+The EKS StorageClass sets `allowVolumeExpansion: true`, so a claim grows by raising its request. Repeat for every claim of the component:
+
+```bash
+kubectl -n wazuh patch pvc wazuh-indexer-wazuh-indexer-0 -p '{"spec":{"resources":{"requests":{"storage":"100Gi"}}}}'
+kubectl -n wazuh get pvc wazuh-indexer-wazuh-indexer-0 -w
+```
+
+The EBS volume and its filesystem grow online, without restarting the pod. A claim cannot shrink, and EBS limits how often the same volume can be modified. The local hostpath provisioners do not support expansion.
+
+The sizes in the `volumeClaimTemplates` of the overlays only apply to the claims a StatefulSet creates, and the field cannot be changed on an existing StatefulSet: `kubectl apply -k` fails with `spec.volumeClaimTemplates: ... field is immutable`. After expanding the claims, set the new size in the overlay so that new replicas get it, and recreate the StatefulSet without deleting its pods or claims:
+
+```bash
+kubectl -n wazuh delete statefulset wazuh-indexer --cascade=orphan
+kubectl apply -k envs/eks/
+```
 
 ### Indexer cluster scaling
 
@@ -114,17 +134,18 @@ Manager performance depends on the number of connected agents, event processing 
 Manager PersistentVolumes store logs, queues, and configuration.
 
 - Default PVC size:
-  - Local deployment: 500 Mi
+  - Local deployment: 5 Gi
   - EKS deployment:
-    - Master node: 50 Gi
-    - Worker nodes: 50 Gi
+    - Master node: 20 Gi
+    - Worker nodes: 20 Gi
+- The vulnerability feed takes about 2.3 GB on the master and is replaced on every update. The rest grows with the agents: `logs/` (alerts and, if enabled, archives) and `queue/`.
 
 How to adjust: edit the `volumeClaimTemplates` section in the environment-specific resource patches:
     - EKS:
       - Master: `envs/eks/wazuh-master-resources.yaml`
       - Workers: `envs/eks/wazuh-worker-resources.yaml`
     - Local: Edit `envs/local-env/wazuh-resources.yaml` to add volume claim overrides
-    - After editing, apply the changes with `kubectl apply -k envs/<environment>/`.
+    - Existing claims are expanded as described in [Expanding the volumes](#expanding-the-volumes), with `wazuh-manager-master` or `wazuh-manager-worker` in place of `wazuh-indexer`.
 
 ### Backpressure and queue management
 
