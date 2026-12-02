@@ -23,7 +23,7 @@ The Indexer is typically the most resource-intensive component. Performance tuni
 ### JVM heap sizing
 
 - Set the JVM heap explicitly using the `OPENSEARCH_JAVA_OPTS` environment variable in the indexer StatefulSet.
-- Current default: `-Xms1g -Xmx1g` (1 GB heap)
+- Current default: `-Xms2g -Xmx2g` (2 GB heap)
 - **Recommendations**:
   - Keep heap sizing conservative relative to available memory so the OS can cache filesystem data
   - Allocate 50% of pod memory to JVM heap, leaving the rest for OS filesystem caching
