@@ -519,7 +519,7 @@ To deploy the `local-env` variant the Kubernetes cluster should have at least th
 
 - 2 CPU units
 - 4.5 Gi of memory
-- 2.5 Gi of storage
+- 10 Gi of storage
 
 ### Deployment
 
@@ -914,7 +914,7 @@ To validate the deployment and its created resources check the following section
 ## Verifying the deployment
 
 The outputs below are for `envs/eks`. With `envs/local-env` there is one indexer and one worker, the
-claims are 500Mi (1Gi for the dashboard), and the three `allow-ingress-to-*` policies are not created.
+claims are 5Gi (1Gi for the dashboard), and the three `allow-ingress-to-*` policies are not created.
 
 ### Namespace
 
@@ -1011,13 +1011,13 @@ Expected output:
 ```bash
 $ kubectl -n wazuh get pvc
 NAME                                              STATUS   VOLUME     CAPACITY   ACCESS MODES   STORAGECLASS    AGE
-wazuh-dashboard-config                            Bound    pvc-6f1…   1Gi        RWO            wazuh-storage   4h17m
-wazuh-indexer-wazuh-indexer-0                     Bound    pvc-a12…   10Gi       RWO            wazuh-storage   4h17m
-wazuh-indexer-wazuh-indexer-1                     Bound    pvc-b34…   10Gi       RWO            wazuh-storage   4h17m
-wazuh-indexer-wazuh-indexer-2                     Bound    pvc-c56…   10Gi       RWO            wazuh-storage   4h17m
-wazuh-manager-master-wazuh-manager-master-0       Bound    pvc-d78…   50Gi       RWO            wazuh-storage   4h17m
-wazuh-manager-worker-wazuh-manager-worker-0       Bound    pvc-e90…   50Gi       RWO            wazuh-storage   4h17m
-wazuh-manager-worker-wazuh-manager-worker-1       Bound    pvc-f12…   50Gi       RWO            wazuh-storage   4h17m
+wazuh-dashboard-config                            Bound    pvc-6f1…   1Gi        RWO            wazuh-volumes   4h17m
+wazuh-indexer-wazuh-indexer-0                     Bound    pvc-a12…   50Gi       RWO            wazuh-volumes   4h17m
+wazuh-indexer-wazuh-indexer-1                     Bound    pvc-b34…   50Gi       RWO            wazuh-volumes   4h17m
+wazuh-indexer-wazuh-indexer-2                     Bound    pvc-c56…   50Gi       RWO            wazuh-volumes   4h17m
+wazuh-manager-master-wazuh-manager-master-0       Bound    pvc-d78…   20Gi       RWO            wazuh-volumes   4h17m
+wazuh-manager-worker-wazuh-manager-worker-0       Bound    pvc-e90…   20Gi       RWO            wazuh-volumes   4h17m
+wazuh-manager-worker-wazuh-manager-worker-1       Bound    pvc-f12…   20Gi       RWO            wazuh-volumes   4h17m
 ```
 
 One claim per manager pod carries `etc`, `api/configuration`, `logs`, `queue`, `var/multigroups` and `data` under separate `subPath`s, and the dashboard claim carries its configuration directory and keystore. See [Configuration files](../configuration/configuration-files.md#persistence-configuration).
