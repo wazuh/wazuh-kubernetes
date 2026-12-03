@@ -10,12 +10,12 @@
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
-  name: wazuh-storage
-# In-tree provisioner name. EKS serves it through the Amazon EBS CSI driver
-# (CSI migration), so the driver must be installed or the PVCs stay Pending.
-provisioner: kubernetes.io/aws-ebs
+  name: wazuh-volumes
+# Requires the Amazon EBS CSI driver, otherwise the PVCs stay Pending.
+provisioner: ebs.csi.aws.com
 parameters:
   encrypted: 'true'
-  type: gp2
+  type: gp3
 volumeBindingMode: WaitForFirstConsumer
 reclaimPolicy: Retain  # Useful in case you delete the PersistentVolumeClaim
+allowVolumeExpansion: true

@@ -163,7 +163,7 @@ spec:
             - name: NODES_DN
               value: CN=indexer,OU=Wazuh,O=Wazuh,L=California,C=US
             - name: OPENSEARCH_JAVA_OPTS
-              value: '-Xms1g -Xmx1g -Dlog4j2.formatMsgNoLookups=true'
+              value: '-Xms2g -Xmx2g -Dlog4j2.formatMsgNoLookups=true'
             - name: DISCOVERY_SERVICE
               value: wazuh-indexer
             - name: KUBERNETES_NAMESPACE
@@ -235,7 +235,7 @@ spec:
       spec:
         accessModes:
           - ReadWriteOnce
-        storageClassName: wazuh-storage
+        storageClassName: wazuh-volumes
         resources:
           requests:
-            storage: 500Mi
+            storage: 5Gi

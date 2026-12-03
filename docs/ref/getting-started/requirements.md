@@ -19,7 +19,7 @@ A StorageClass must be configured in your cluster to provision persistent volume
 
 For EKS deployments using Kubernetes 1.23 or higher, you must configure an IAM role for the Amazon EBS CSI driver. Refer to the [AWS documentation](https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html) for detailed instructions.
 
-The `wazuh-storage` StorageClass in `envs/eks` names the in-tree provisioner, `kubernetes.io/aws-ebs`. EKS serves it through the Amazon EBS CSI driver (CSI migration), so the driver is still required: without it, the PersistentVolumeClaims stay `Pending`.
+The `wazuh-volumes` StorageClass in `envs/eks` uses the Amazon EBS CSI driver (`ebs.csi.aws.com`) with encrypted `gp3` volumes. Without the driver, the PersistentVolumeClaims stay `Pending`.
 
 ## Network ports
 
@@ -52,3 +52,15 @@ To deploy Wazuh on Kubernetes locally, the cluster should have at least the foll
 
 - 2 CPU units
 - 4.5 Gi of memory
+- 10 Gi of storage
+
+### Persistent volume sizes
+
+| Claim | EKS | Local |
+|---|---|---|
+| Indexer, one per node | 50 Gi | 5 Gi |
+| Manager master | 20 Gi | 5 Gi |
+| Manager worker, one per node | 20 Gi | 5 Gi |
+| Dashboard | 1 Gi | 1 Gi |
+
+With no agents, the indexer uses about 650 MB per node for the threat intelligence content, and the manager master about 2.7 GB, 2.3 GB of them for the vulnerability feed. The indexer volume is the one that grows: its size depends on the number of agents and on the retention of the findings indices (90 days). The local hostpath provisioners do not enforce the claim size, so the local deployment takes its space from the node disk. To change the sizes, see [Performance](../performance.md#storage-volume-sizing).
