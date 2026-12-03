@@ -19,10 +19,10 @@ spec:
           resources:
             requests:
               cpu: 500m
-              memory: 1Gi
+              memory: 2Gi
             limits:
               cpu: 1
-              memory: 3Gi
+              memory: 4Gi
           env:
             - name: discovery.seed_hosts
               value: "wazuh-indexer-0.wazuh-indexer"

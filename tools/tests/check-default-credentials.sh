@@ -29,7 +29,11 @@ INDEXER_USERS="admin kibanaserver wazuh-manager"
 # Accounts the Wazuh API seeds its user database with.
 API_USERS="wazuh wazuh-internal-client"
  
-INTERNAL_USERS_FILE="/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml"
+# The security plugin configuration directory follows the plugin name. An image
+# built from the wazuh-indexer-security fork has wazuh-indexer-security; an image
+# with the upstream plugin has opensearch-security, which is only the fallback.
+INTERNAL_USERS_FILE="/usr/share/wazuh-indexer/config/wazuh-indexer-security/internal_users.yml"
+INTERNAL_USERS_FILE_LEGACY="/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml"
  
 failures=0
 checks=0
@@ -226,10 +230,12 @@ info "The Wazuh indexer image"
 # The user database in the image, not the one the cluster is running: it still
 # shows what the image shipped, before resolve-credentials wrote the digests.
 users_file=$(kubectl -n "${NAMESPACE}" exec "${INDEXER_POD}" -- \
-  cat "${INTERNAL_USERS_FILE}" 2>/dev/null)
+  cat "${INTERNAL_USERS_FILE}" 2>/dev/null) ||
+  users_file=$(kubectl -n "${NAMESPACE}" exec "${INDEXER_POD}" -- \
+    cat "${INTERNAL_USERS_FILE_LEGACY}" 2>/dev/null)
  
 if [ -z "${users_file}" ]; then
-  fail "could not read ${INTERNAL_USERS_FILE} from ${INDEXER_POD}"
+  fail "could not read ${INTERNAL_USERS_FILE} or ${INTERNAL_USERS_FILE_LEGACY} from ${INDEXER_POD}"
 else
   for user in ${DEMO_USERS}; do
     if echo "${users_file}" | grep -q "^${user}:"; then

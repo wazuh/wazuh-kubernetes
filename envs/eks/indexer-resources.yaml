@@ -18,10 +18,10 @@ spec:
           resources:
             requests:
               cpu: 500m
-              memory: 1Gi
+              memory: 2Gi
             limits:
               cpu: 1
-              memory: 2Gi
+              memory: 4Gi
   volumeClaimTemplates:
     - metadata:
         name: wazuh-indexer
@@ -29,7 +29,7 @@ spec:
       spec:
         accessModes:
           - ReadWriteOnce
-        storageClassName: wazuh-storage
+        storageClassName: wazuh-volumes
         resources:
           requests:
-            storage: 10Gi
+            storage: 50Gi
