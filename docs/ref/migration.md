@@ -32,7 +32,7 @@ The 5.0 manager image has no `python3` on its `PATH` and no `tar`: the steps run
      restartPolicy: Never
      containers:
        - name: export
-         image: wazuh/wazuh-manager:4.14.10
+         image: wazuh/wazuh-manager:5.0.0-rc3
          command: ["sleep", "3600"]
          volumeMounts:
            - {name: master, mountPath: /var/ossec/etc, subPath: wazuh/var/ossec/etc, readOnly: true}
