@@ -44,7 +44,7 @@ Wazuh API user database and the keystores. Note its ID before deleting the Persi
 delete it with the AWS CLI:
 
 ```console
-kubectl get persistentvolume -o custom-columns=PV:.metadata.name,CLAIM:.spec.claimRef.name,EBS:.spec.awsElasticBlockStore.volumeID
+kubectl get persistentvolume -o custom-columns=PV:.metadata.name,CLAIM:.spec.claimRef.name,EBS:.spec.csi.volumeHandle
 aws ec2 delete-volume --volume-id <EBS_VOLUME_ID>
 ```
 
@@ -65,10 +65,10 @@ Expected output:
 ```console
 ubuntu@k8s-control-server:~$ kubectl get persistentvolume
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS        CLAIM                                                         STORAGECLASS             REASON    AGE
-pvc-1e20762a-c38c-425f-a37b-32cfe967dc5e   1Gi        RWO            Retain           Released      wazuh/wazuh-dashboard-config                                  wazuh-storage                      6d
-pvc-4d0253bd-114a-46a2-94f4-75e41ca85c1a   10Gi       RWO            Retain           Released      wazuh/wazuh-indexer-wazuh-indexer-1                           wazuh-storage                      6d
-pvc-8a1f3c55-2b7e-4d61-9c0e-5f3a2d1b7c90   50Gi       RWO            Retain           Released      wazuh/wazuh-manager-master-wazuh-manager-master-0             wazuh-storage                      6d
-pvc-b3226ad3-f7c4-11e8-b9b8-022ada63b4ac   50Gi       RWO            Retain           Released      wazuh/wazuh-manager-worker-wazuh-manager-worker-0             wazuh-storage                      6d
+pvc-1e20762a-c38c-425f-a37b-32cfe967dc5e   1Gi        RWO            Retain           Released      wazuh/wazuh-dashboard-config                                  wazuh-volumes                      6d
+pvc-4d0253bd-114a-46a2-94f4-75e41ca85c1a   50Gi       RWO            Retain           Released      wazuh/wazuh-indexer-wazuh-indexer-1                           wazuh-volumes                      6d
+pvc-8a1f3c55-2b7e-4d61-9c0e-5f3a2d1b7c90   20Gi       RWO            Retain           Released      wazuh/wazuh-manager-master-wazuh-manager-master-0             wazuh-volumes                      6d
+pvc-b3226ad3-f7c4-11e8-b9b8-022ada63b4ac   20Gi       RWO            Retain           Released      wazuh/wazuh-manager-worker-wazuh-manager-worker-0             wazuh-volumes                      6d
 ```
 
 ```console
