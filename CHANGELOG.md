@@ -27,6 +27,7 @@
 | Issue | Comment |
 | - | - |
 | [#1803](https://github.com/wazuh/wazuh-kubernetes/issues/1803) | Read `internal_users.yml` in the default credentials check from the `wazuh-indexer-security` configuration directory of the Wazuh indexer image, falling back to `opensearch-security` |
+| [#1801](https://github.com/wazuh/wazuh-kubernetes/issues/1801) | Raise the Wazuh indexer JVM heap to 2 GB (`-Xms2g -Xmx2g`) and set the indexer pod memory to 2Gi requests and 4Gi limits in the EKS and local-env overlays. |
 | [#1796](https://github.com/wazuh/wazuh-kubernetes/issues/1796) | Rename the StorageClass to `wazuh-volumes`, switch the EKS class to the EBS CSI driver with `gp3` volumes and volume expansion, and resize the claims to 50Gi for the indexer and 20Gi for the managers on EKS and 5Gi in the base manifests. Document the expansion procedure and the StorageClass handling during the migration from 4.x. |
 | [#1779](https://github.com/wazuh/wazuh-kubernetes/issues/1779) | Move the migration from 4.x out of `upgrade.md` to its own page, `migration.md`, so the upgrade page covers only upgrades between 5.x releases |
 | [#1774](https://github.com/wazuh/wazuh-kubernetes/pull/1774) | Describe the 5.0.0 product in the docs without the pre-release chronology, remove the RC 1 cluster key migration from `credentials-conf.sh` and `check-default-credentials.sh`, fix the agent backup link and pin the links to other Wazuh repositories to `v5.0.0` |
