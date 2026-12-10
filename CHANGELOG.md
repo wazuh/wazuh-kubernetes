@@ -73,7 +73,7 @@
 
 | Issue | Comment |
 | - | - |
-| [#8133](https://github.com/wazuh/internal-devel-requests/issues/8133) | Fix the minimum cluster resources in the docs: the EKS pods request 4.7 CPU units and 9.5 Gi of memory, so the EKS minimum is now 8 CPU units and 16 Gi with example node sizes, the local minimum is now 6 Gi of memory, and a pod `Pending` with `Insufficient cpu` is explained |
+| [#8133](https://github.com/wazuh/internal-devel-requests/issues/8133) | Fix the minimum cluster resources in the docs: 8 CPU units and 16 Gi of memory with example node sizes on EKS, and 6 Gi of memory locally |
 | [#1763](https://github.com/wazuh/wazuh-kubernetes/issues/1763) | Fix docs drift: explain that the EKS `wazuh-storage` StorageClass uses the in-tree `kubernetes.io/aws-ebs` name served by the EBS CSI driver, mark `DISCOVERY_SERVICE` and `KUBERNETES_NAMESPACE` as not required, and stop listing the Wazuh API under the `wazuh-master` domain |
 | [#1734](https://github.com/wazuh/wazuh-kubernetes/issues/1734) | Write the rotated `wazuh-manager` password into the manager keystores from a one-off pod with the managers scaled to zero, instead of into the running managers |
 | [#1707](https://github.com/wazuh/wazuh-kubernetes/issues/1707) | Stop certificates-conf.sh when wazuh-certs-tool.sh fails and give config.yml back to the invoking user |

@@ -41,7 +41,7 @@ Production environments may require additional CPU, memory, and storage dependin
 
 #### EKS
 
-The `envs/eks` pods request 4.7 CPU units and 9.5 Gi of memory, and the cluster's system pods (VPC CNI, EBS CSI driver, CoreDNS, kube-proxy) request more on top of that. To deploy Wazuh on Kubernetes on AWS EKS, the cluster nodes should have at least the following resources in total:
+To deploy Wazuh on Kubernetes on AWS EKS, the cluster nodes should have at least the following resources in total:
 
 - 8 CPU units
 - 16 Gi of memory
@@ -50,15 +50,11 @@ Each Wazuh manager pod requests a full CPU unit, so the node size matters as wel
 
 #### Locally
 
-The `envs/local-env` pods request 1.8 CPU units and 5.5 Gi of memory. The manager and dashboard containers set only limits, and Kubernetes uses the limit as the request. To deploy Wazuh on Kubernetes locally, the cluster should have at least the following resources available:
+To deploy Wazuh on Kubernetes locally, the cluster should have at least the following resources available:
 
 - 2 CPU units
 - 6 Gi of memory
 - 10 Gi of storage
-
-#### Pods in Pending state
-
-If a Wazuh pod stays `Pending` and `kubectl describe pod <pod> -n wazuh` shows `Insufficient cpu` or `Insufficient memory` in its events, the nodes do not have enough free resources for its requests. Add nodes or use bigger ones. To see what each node has requested, run `kubectl describe nodes` and check the `Allocated resources` section.
 
 ### Persistent volume sizes
 
