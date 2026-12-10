@@ -518,7 +518,7 @@ As an important additional isolation layer, this deployment includes NetworkPoli
 To deploy the `local-env` variant the Kubernetes cluster should have at least the following resources **available**:
 
 - 2 CPU units
-- 4.5 Gi of memory
+- 6 Gi of memory
 - 10 Gi of storage
 
 ### Deployment

@@ -29,17 +29,19 @@
 
 ### EKS
 
-To deploy Wazuh on Kubernetes on AWS EKS, the cluster should have at least the following resources available:
+To deploy Wazuh on Kubernetes on AWS EKS, the cluster nodes should have at least the following resources in total:
 
-- 5 CPU units
-- 8 Gi of memory
+- 8 CPU units
+- 16 Gi of memory
+
+For example, 4 nodes of 2 vCPU and 8 GiB or 2 nodes of 4 vCPU and 16 GiB. See [Requirements](../ref/getting-started/requirements.md#minimum-cluster-resources) for the details.
 
 ### Locally
 
 To deploy Wazuh on Kubernetes locally, the cluster should have at least the following resources available:
 
 - 2 CPU units
-- 4.5 Gi of memory
+- 6 Gi of memory
 - 10 Gi of storage
 
 ## Set up the editor/debugger
