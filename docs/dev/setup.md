@@ -40,7 +40,7 @@ For example, 4 nodes of 2 vCPU and 8 GiB or 2 nodes of 4 vCPU and 16 GiB. See [R
 
 To deploy Wazuh on Kubernetes locally, the cluster should have at least the following resources available:
 
-- 2 CPU units
+- 3 CPU units
 - 6 Gi of memory
 - 10 Gi of storage
 

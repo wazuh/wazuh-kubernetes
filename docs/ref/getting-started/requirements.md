@@ -52,9 +52,13 @@ Each Wazuh manager pod requests a full CPU unit, so the node size matters as wel
 
 To deploy Wazuh on Kubernetes locally, the cluster should have at least the following resources available:
 
-- 2 CPU units
+- 3 CPU units
 - 6 Gi of memory
 - 10 Gi of storage
+
+#### Pods in Pending state
+
+If a Wazuh pod stays `Pending` and `kubectl describe pod <pod> -n wazuh` shows `Insufficient cpu` or `Insufficient memory` in its events, the nodes do not have enough free resources for its requests. Add nodes or use bigger ones. To see what each node has requested, run `kubectl describe nodes` and check the `Allocated resources` section.
 
 ### Persistent volume sizes
 
