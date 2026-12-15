@@ -147,7 +147,7 @@ Note: You can skip this step and the services will be accessible using the Load 
 Clone this repository to deploy the necessary services and pods.
 
 ```bash
-git clone https://github.com/wazuh/wazuh-kubernetes.git -b v5.0.0 --depth=1
+git clone https://github.com/wazuh/wazuh-kubernetes.git -b v5.0.1 --depth=1
 cd wazuh-kubernetes
 ```
 
@@ -221,11 +221,11 @@ Download the `wazuh-certs-tool.sh` script. This creates the certificates that en
 
 ```bash
 cd wazuh
-curl -so wazuh-certs-tool.sh https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-certs-tool-5.0.0.sh
-curl -so config.yml https://packages.wazuh.com/production/5.x/installation-assistant/config-5.0.0.yml
+curl -so wazuh-certs-tool.sh https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-certs-tool-5.0.1.sh
+curl -so config.yml https://packages.wazuh.com/production/5.x/installation-assistant/config-5.0.1.yml
 ```
 
-> **Note**: For a pre-release, use `wazuh-certs-tool-5.0.0-<STAGE>.sh` and `config-5.0.0-<STAGE>.yml` from `https://packages-staging.xdrsiem.wazuh.info/pre-release/5.x/installation-assistant/`.
+> **Note**: For a pre-release, use `wazuh-certs-tool-5.0.1-<STAGE>.sh` and `config-5.0.1-<STAGE>.yml` from `https://packages-staging.xdrsiem.wazuh.info/pre-release/5.x/installation-assistant/`.
 
 **3.2.2 Edit the config.yml file with the configuration of the Wazuh components to be deployed**:
 
@@ -447,10 +447,10 @@ docker run -d --name wazuh-agent \
   -e WAZUH_ENROLLMENT_TOKEN="${WAZUH_ENROLLMENT_TOKEN}" \
   -e WAZUH_AGENT_NAME=eks-test-agent \
   -v wazuh_agent_etc:/var/ossec/etc \
-  wazuh/wazuh-agent:5.0.0
+  wazuh/wazuh-agent:5.0.1
 ```
 
-The agent container variables and the optional fields of `POST /agents/enrollment-tokens` (`ttl`, `max_uses`, `description`) are described in the [wazuh-docker agent guide](https://github.com/wazuh/wazuh-docker/blob/v5.0.0/docs/ref/getting-started/deployment/wazuh-agent.md).
+The agent container variables and the optional fields of `POST /agents/enrollment-tokens` (`ttl`, `max_uses`, `description`) are described in the [wazuh-docker agent guide](https://github.com/wazuh/wazuh-docker/blob/v5.0.1/docs/ref/getting-started/deployment/wazuh-agent.md).
 
 Check that it is listed as `active`:
 
@@ -534,18 +534,18 @@ minikube start --memory=6144 --cpus=4 --network-plugin=cni --cni=calico
 You will also have to load the docker images used by Wazuh into Minikube:
 
 ```bash
-docker pull wazuh/wazuh-indexer:5.0.0
-docker pull wazuh/wazuh-manager:5.0.0
-docker pull wazuh/wazuh-dashboard:5.0.0
-minikube image load wazuh/wazuh-indexer:5.0.0
-minikube image load wazuh/wazuh-manager:5.0.0
-minikube image load wazuh/wazuh-dashboard:5.0.0
+docker pull wazuh/wazuh-indexer:5.0.1
+docker pull wazuh/wazuh-manager:5.0.1
+docker pull wazuh/wazuh-dashboard:5.0.1
+minikube image load wazuh/wazuh-indexer:5.0.1
+minikube image load wazuh/wazuh-manager:5.0.1
+minikube image load wazuh/wazuh-dashboard:5.0.1
 ```
 
 #### Clone this repository
 
 ```bash
-git clone https://github.com/wazuh/wazuh-kubernetes.git -b v5.0.0 --depth=1
+git clone https://github.com/wazuh/wazuh-kubernetes.git -b v5.0.1 --depth=1
 cd wazuh-kubernetes
 ```
 
@@ -557,11 +557,11 @@ Download the `wazuh-certs-tool.sh` script. This creates the certificates that en
 
 ```bash
 cd wazuh/
-curl -so wazuh-certs-tool.sh https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-certs-tool-5.0.0.sh
-curl -so config.yml https://packages.wazuh.com/production/5.x/installation-assistant/config-5.0.0.yml
+curl -so wazuh-certs-tool.sh https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-certs-tool-5.0.1.sh
+curl -so config.yml https://packages.wazuh.com/production/5.x/installation-assistant/config-5.0.1.yml
 ```
 
-> **Note**: For a pre-release, use `wazuh-certs-tool-5.0.0-<STAGE>.sh` and `config-5.0.0-<STAGE>.yml` from `https://packages-staging.xdrsiem.wazuh.info/pre-release/5.x/installation-assistant/`.
+> **Note**: For a pre-release, use `wazuh-certs-tool-5.0.1-<STAGE>.sh` and `config-5.0.1-<STAGE>.yml` from `https://packages-staging.xdrsiem.wazuh.info/pre-release/5.x/installation-assistant/`.
 
 Edit the `config.yml` file to set corresponding name and IP address for each Wazuh component.
 For a local environment, you can use:
@@ -872,7 +872,7 @@ docker run -d --name wazuh-agent --network host \
   -e WAZUH_ENROLLMENT_TOKEN="${WAZUH_ENROLLMENT_TOKEN}" \
   -e WAZUH_AGENT_NAME=k8s-test-agent \
   -v wazuh_agent_etc:/var/ossec/etc \
-  wazuh/wazuh-agent:5.0.0
+  wazuh/wazuh-agent:5.0.1
 ```
 
 On Docker Desktop (macOS, Windows), `--network host` puts the container on the Docker VM's network unless **Enable host networking** is on, so `localhost` there is not the machine running `kubectl port-forward` and the agent fails with `Failed to connect to localhost port 1517`. Mint the token with `WAZUH_MANAGER_ADDRESS=wazuh-agents` instead and point that name at the host:
@@ -882,7 +882,7 @@ docker run -d --name wazuh-agent --add-host wazuh-agents:host-gateway \
   -e WAZUH_ENROLLMENT_TOKEN="${WAZUH_ENROLLMENT_TOKEN}" \
   -e WAZUH_AGENT_NAME=k8s-test-agent \
   -v wazuh_agent_etc:/var/ossec/etc \
-  wazuh/wazuh-agent:5.0.0
+  wazuh/wazuh-agent:5.0.1
 ```
 
 This variant does not work on Linux: there `host-gateway` is the `docker0` address, and the port-forward listens only on `127.0.0.1`.
@@ -894,7 +894,7 @@ curl -sk -H "Authorization: Bearer ${WAZUH_API_TOKEN}" \
   "https://localhost:55000/agents?select=name,status&pretty=true"
 ```
 
-Right after it enrolls the agent can be listed as `pending` for a minute or two; run the command again. The API token lasts 15 minutes; if the answer is `Invalid token`, run the `WAZUH_API_TOKEN=...` command again. The optional fields of `POST /agents/enrollment-tokens` (`ttl`, `max_uses`, `description`) and the agent container variables are described in the [wazuh-docker agent guide](https://github.com/wazuh/wazuh-docker/blob/v5.0.0/docs/ref/getting-started/deployment/wazuh-agent.md).
+Right after it enrolls the agent can be listed as `pending` for a minute or two; run the command again. The API token lasts 15 minutes; if the answer is `Invalid token`, run the `WAZUH_API_TOKEN=...` command again. The optional fields of `POST /agents/enrollment-tokens` (`ttl`, `max_uses`, `description`) and the agent container variables are described in the [wazuh-docker agent guide](https://github.com/wazuh/wazuh-docker/blob/v5.0.1/docs/ref/getting-started/deployment/wazuh-agent.md).
 
 > **Note**: A port-forward to a Service attaches to a single manager pod, so every agent enrolled this way reports to that pod.
 
