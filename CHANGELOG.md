@@ -73,6 +73,7 @@
 
 | Issue | Comment |
 | - | - |
+| [#1824](https://github.com/wazuh/wazuh-kubernetes/issues/1824) | Allow TCP 443 egress from the Wazuh indexer pods with the `indexer-egress-external` NetworkPolicy, so the indexer can download the CTI content when NetworkPolicies are enforced, raise the Wazuh indexer CPU limit from 1 to 2 cores in the `envs/eks` and `envs/local-env` overlays for the initial CTI content load, and fix the `manager-egress-external` description |
 | [#8133](https://github.com/wazuh/internal-devel-requests/issues/8133) | Fix the minimum cluster resources in the docs: 8 CPU units and 16 Gi of memory with example node sizes on EKS, and 3 CPU units and 6 Gi of memory locally |
 | [#1763](https://github.com/wazuh/wazuh-kubernetes/issues/1763) | Fix docs drift: explain that the EKS `wazuh-storage` StorageClass uses the in-tree `kubernetes.io/aws-ebs` name served by the EBS CSI driver, mark `DISCOVERY_SERVICE` and `KUBERNETES_NAMESPACE` as not required, and stop listing the Wazuh API under the `wazuh-master` domain |
 | [#1734](https://github.com/wazuh/wazuh-kubernetes/issues/1734) | Write the rotated `wazuh-manager` password into the manager keystores from a one-off pod with the managers scaled to zero, instead of into the running managers |
