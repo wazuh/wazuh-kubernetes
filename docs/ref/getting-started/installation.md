@@ -111,10 +111,12 @@ Details:
   - Denies all incoming and outgoing traffic not explicitly declared in a network policy.
 - indexer-egress
   - Allows outgoing traffic from wazuh-indexer pods to ports 9200 and 9300 of wazuh-indexer nodes.
+- indexer-egress-external
+  - Allows outgoing HTTPS traffic (TCP 443) from wazuh-indexer pods to the internet, to download the CTI content (ruleset, IoCs and vulnerability feed) from `api.cloud.wazuh.com`.
 - indexer-ingress
   - Allows incoming traffic from wazuh-dashboard (9200), wazuh-manager (9200), and wazuh-indexer (9300) pods to wazuh-indexer pods.
 - manager-egress-external
-  - Allows outgoing traffic from wazuh-manager pods to the internet (for downloading CTI and external resources).
+  - Allows outgoing HTTPS traffic (TCP 443) from wazuh-manager pods to the internet, for the GeoIP database and other external resources.
 - manager-egress
   - Allows outgoing traffic from wazuh-manager pods to wazuh-indexer on port 9200.
 - wazuh-api-ingress
@@ -1040,6 +1042,7 @@ allow-ingress-to-manager-worker   app=wazuh-manager,node-type=worker   48s
 dashboard-egress                  app=wazuh-dashboard                  47s
 default-deny-all                  <none>                               46s
 indexer-egress                    app=wazuh-indexer                    45s
+indexer-egress-external           app=wazuh-indexer                    45s
 indexer-ingress                   app=wazuh-indexer                    44s
 manager-egress                    app=wazuh-manager                    43s
 manager-egress-external           app=wazuh-manager                    42s

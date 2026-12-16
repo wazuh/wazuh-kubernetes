@@ -43,14 +43,16 @@ Ensure that the memory limit is set appropriately to allow for both JVM heap and
 The default resource allocation varies by environment:
 
 - **Local deployment**:
-  - CPU: 500m request, 1 core limit
-  - Memory: 1 Gi request, 3 Gi limit
+  - CPU: 500m request, 2 cores limit
+  - Memory: 2 Gi request, 4 Gi limit
   - Replicas: 1
 
 - **EKS deployment**:
-  - CPU: 500m request, 1 core limit
-  - Memory: 1 Gi request, 2 Gi limit
+  - CPU: 500m request, 2 cores limit
+  - Memory: 2 Gi request, 4 Gi limit
   - Replicas: 3
+
+The CPU limit covers the initial CTI content load, when the indexer imports the ruleset, IoCs and vulnerability feed. With a 1 core limit the indexer is throttled during that load and the ruleset sync to Security Analytics can time out. The limit does not change scheduling: the request stays at 500m, so the [minimum cluster resources](getting-started/requirements.md#minimum-cluster-resources) are the same.
 
 These defaults are suitable for development and testing environments with low to moderate workloads.
 For production environments, adjust resource allocation based on your workload:
