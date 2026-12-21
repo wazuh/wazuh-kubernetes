@@ -25,7 +25,7 @@ The `wazuh-volumes` StorageClass in `envs/eks` uses the Amazon EBS CSI driver (`
 
 The Wazuh manager pods listen on the following ports:
 
-- `1517/TCP`: Agent communication and enrollment for Wazuh 5.x agents. Since 5.0.0 the agent enrolls over the same HTTPS channel it uses to report, so this is the only port a 5.x agent needs. Served by every manager node (master and workers) through the `wazuh-agents` Service.
+- `1517/TCP`: Agent communication and enrollment for Wazuh 5.x agents. Since 5.0.1 the agent enrolls over the same HTTPS channel it uses to report, so this is the only port a 5.x agent needs. Served by every manager node (master and workers) through the `wazuh-agents` Service.
 - `1514/TCP`: Agent communication for Wazuh 4.x agents (legacy `remoted`). Kept for backward compatibility, not used by 5.x agents. Served by the worker nodes through the `wazuh-events` Service.
 - `1515/TCP`: Agent enrollment for Wazuh 4.x agents (`wazuh-authd`). Kept for backward compatibility, not used by 5.x agents. Served by the master node through the `wazuh-registration` Service.
 - `55000/TCP`: Wazuh API, served by the master node through the `wazuh-api` Service.

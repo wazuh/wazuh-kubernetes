@@ -28,7 +28,7 @@ CPU, memory, and storage settings are controlled via Kustomize patches under `en
 
 ## Indexer setup configuration
 
-The Wazuh indexer reads an optional file, `setup.yml`, to change the default settings of its index templates and to switch to custom ISM retention policies. The keys are defined by the Setup module of the Wazuh indexer, not by this repository: see [Setup plugin customization](https://github.com/wazuh/wazuh-indexer-plugins/blob/5.0.0/docs/ref/modules/setup/customization.md).
+The Wazuh indexer reads an optional file, `setup.yml`, to change the default settings of its index templates and to switch to custom ISM retention policies. The keys are defined by the Setup module of the Wazuh indexer, not by this repository: see [Setup plugin customization](https://github.com/wazuh/wazuh-indexer-plugins/blob/5.0.1/docs/ref/modules/setup/customization.md).
 
 Nothing changes unless you enable it: without the file, the indexer applies its packaged defaults.
 
