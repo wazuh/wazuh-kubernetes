@@ -8,7 +8,7 @@ A 4.x deployment cannot be upgraded in place. The 5.0 manager uses other paths (
 
 Do not apply the 5.0 overlay in the namespace of the 4.x deployment: both use `wazuh` and the same workload names. `kubectl apply -k` replaces the managers and the dashboard with 5.0, which do not start on the 4.x claims and cannot reach the 4.x indexer, fails on the indexer StatefulSet, and turns the `dashboard` Service into a `ClusterIP` one. The 4.x deployment stops working. Deploy 5.0 in another namespace, `wazuh-5` in the steps below, or in another cluster. To keep `wazuh`, remove 4.x first, as [Reusing the `wazuh` namespace](#reusing-the-wazuh-namespace) describes.
 
-Carry the agents' identity across with the manager's migration tool, `wazuh-migrate-identity.py`. It keeps the agent ids, names and keys, the group membership and the group folders and, optionally, the API users and the enrollment password, so the 4.x agents reconnect without enrolling again. The Wazuh manager guide [Migrating a Wazuh manager from 4.x to 5.0](https://github.com/wazuh/wazuh/blob/v5.0.1/docs/guide/migration/manager-4x-to-5x.md) covers everything else: the configuration, the rules and decoders, upgrading the agents, retiring the legacy channel, and the historical data. [Configuration and content](#configuration-and-content) says where its input is in a 4.x Kubernetes deployment and where 5.0 takes it.
+Carry the agents' identity across with the manager's migration tool, `wazuh-migrate-identity.py`. It keeps the agent ids, names and keys, the group membership and the group folders and, optionally, the API users and the enrollment password, so the 4.x agents reconnect without enrolling again. The Wazuh manager guide [Migrating a Wazuh manager from 4.x to 5.0](https://github.com/wazuh/wazuh/blob/v5.0.4/docs/guide/migration/manager-4x-to-5x.md) covers everything else: the configuration, the rules and decoders, upgrading the agents, retiring the legacy channel, and the historical data. [Configuration and content](#configuration-and-content) says where its input is in a 4.x Kubernetes deployment and where 5.0 takes it.
 
 The 5.0 manager image has no `python3` on its `PATH` and no `tar`: the steps run the tool with the Python the manager bundles, and copy files with `kubectl exec -i`, because `kubectl cp` needs `tar` in the container.
 
@@ -21,7 +21,7 @@ The 5.0 manager image has no `python3` on its `PATH` and no `tar`: the steps run
 
 2. **Export the identity** from the master claim, with a one-off pod of your 4.x manager image. Use the tag of your 4.x deployment:
    ```bash
-   curl -fsSLo wazuh-migrate-identity.py https://raw.githubusercontent.com/wazuh/wazuh/v5.0.1/tools/migration/wazuh-migrate-identity.py
+   curl -fsSLo wazuh-migrate-identity.py https://raw.githubusercontent.com/wazuh/wazuh/v5.0.4/tools/migration/wazuh-migrate-identity.py
    kubectl -n wazuh create configmap wazuh-migrate-identity --from-file=wazuh-migrate-identity.py
    cat > wazuh-4x-export.yaml <<'EOF'
    apiVersion: v1
@@ -298,8 +298,8 @@ On EKS, delete the 4.x `wazuh-storage` StorageClass as well if the side-by-side 
 
 | 4.x source | 4.x path in the pod | 5.0 destination |
 |---|---|---|
-| ConfigMap `wazuh-conf` (`wazuh/wazuh_managers/wazuh_conf/master.conf`, `worker.conf`), copied to the claim on every start | `/var/ossec/etc/ossec.conf` | `/etc/wazuh-manager/wazuh-manager.conf` on the claim of each manager (subPath `wazuh/etc/wazuh-manager`), rewritten as the [Manager configuration migration](https://github.com/wazuh/wazuh/blob/v5.0.1/docs/guide/migration/manager-configuration-migration.md) guide says |
-| Master claim | `/var/ossec/etc/rules`, `decoders`, `lists` | Rewritten as detection rules, engine decoders and KVDBs: [rules](https://github.com/wazuh/wazuh/blob/v5.0.1/docs/guide/migration/rules-4x-to-5x.md), [decoders](https://github.com/wazuh/wazuh/blob/v5.0.1/docs/guide/migration/xml-decoders-migration.md), [CDB lists](https://github.com/wazuh/wazuh/blob/v5.0.1/docs/guide/migration/cdb-to-kvdb-migration.md) |
+| ConfigMap `wazuh-conf` (`wazuh/wazuh_managers/wazuh_conf/master.conf`, `worker.conf`), copied to the claim on every start | `/var/ossec/etc/ossec.conf` | `/etc/wazuh-manager/wazuh-manager.conf` on the claim of each manager (subPath `wazuh/etc/wazuh-manager`), rewritten as the [Manager configuration migration](https://github.com/wazuh/wazuh/blob/v5.0.4/docs/guide/migration/manager-configuration-migration.md) guide says |
+| Master claim | `/var/ossec/etc/rules`, `decoders`, `lists` | Rewritten as detection rules, engine decoders and KVDBs: [rules](https://github.com/wazuh/wazuh/blob/v5.0.4/docs/guide/migration/rules-4x-to-5x.md), [decoders](https://github.com/wazuh/wazuh/blob/v5.0.4/docs/guide/migration/xml-decoders-migration.md), [CDB lists](https://github.com/wazuh/wazuh/blob/v5.0.4/docs/guide/migration/cdb-to-kvdb-migration.md) |
 | Master claim | `/var/ossec/etc/shared/<group>/` | Carried by `wazuh-migrate-identity.py`. The export lists the files it leaves out, such as the 4.x rootcheck files of the `default` group |
 | Master claim | `/var/ossec/api/configuration/api.yaml` | `/var/wazuh-manager/api/configuration/api.yaml` on the claim of the master |
 | ConfigMap `indexer-conf` | `opensearch.yml`, `opensearch-security/internal_users.yml` | Environment variables in `indexer-sts.yaml`. The shipped accounts take their passwords from `wazuh/config/credentials/indexer.env` (see [Credentials](credentials.md)) |
