@@ -7,7 +7,7 @@
 
 # Wazuh manager Service: Wazuh 5.x agent communication and enrollment
 #
-# Since 5.0.0 remoted serves a single HTTPS channel that carries both the agent
+# Since 5.0.1 remoted serves a single HTTPS channel that carries both the agent
 # traffic and the enrollment, so this port replaces the 1514/1515 pair for 5.x
 # agents. Every manager node answers it, master included, mirroring the way the
 # Docker multi-node deployment balances 1517 across the whole cluster.
