@@ -1,6 +1,6 @@
 # Installation
 
-This section describes the procedures to deploy the Wazuh stack using a Kubernetes cluster, trhough the manifests and Kustomize overlays provided in this repository.
+This section describes the procedures to deploy the Wazuh stack using a Kubernetes cluster, through the manifests and Kustomize overlays provided in this repository.
 
 ## EKS deployment
 
